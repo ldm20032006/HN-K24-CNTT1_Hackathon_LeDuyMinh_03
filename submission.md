@@ -2,7 +2,7 @@
 
 - **Mã đề:** 03
 - **Họ và tên: Lê Duy Minh**
-- **Lớp:CNTT1**
+- **Lớp:** HN-K24-CNTT1
 - **Link repository GitHub:https://github.com/ldm20032006/HN-K24-CNTT1_Hackathon_LeDuyMinh_03.git**
 - **Hệ điều hành:** Windows
 - **Phiên bản Java, Node.js:** Java 17 (JDK 17.0.12), Node.js v22.18.0, npm 10.9.3
@@ -144,7 +144,10 @@ Chi tiết phân tích xem thêm tại [`docs/AGENT_CODE_REVIEW.md`](docs/AGENT_
 Dán kết quả `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `git status` và `npm run build` (trong `frontend/`). Ghi 1–2 câu nhận xét: có tệp nào bị sửa ngoài phạm vi không.
 
 ```text
-$ git log --oneline
+$ git log --oneline (trước commit cập nhật audit cuối)
+f012fe6 docs: add README.md with project overview and setup instructions
+91d6f71 docs: add GitHub repository link to submission.md
+8d2cd6a docs: finalize submission.md with verified git and test evidence
 77f8e25 docs: add AGENT_CODE_REVIEW.md and update sample-agent.diff line refs in submission.md
 3305708 docs: complete submission.md with real test evidence and sample-agent.diff analysis
 8cde7b1 feat: complete FitSlot React UI with filters, modals, and monthly report
@@ -152,38 +155,13 @@ b6e4bc1 feat: implement 4.1, 4.2, and 4.3 backend APIs with reschedule_logs
 833cfad docs: add PROJECT_RULES, SPECIFICATION, and IMPLEMENTATION_PLAN
 ab6aba9 chore: initial starter-kit baseline
 
-$ git diff --stat ab6aba9 HEAD
- docs/AGENT_CODE_REVIEW.md                          |  76 ++
- docs/IMPLEMENTATION_PLAN.md                        |  87 +++
- docs/PROJECT_RULES.md                              | 111 +++
- docs/SPECIFICATION.md                              | 124 ++++
- .../com/fitslot/controller/BookingController.java  |  40 +-
- .../com/fitslot/controller/ReportController.java   |  23 +
- .../java/com/fitslot/dto/CancelBookingRequest.java |  13 +
- .../com/fitslot/dto/MonthlyReportCategoryDto.java  |  34 +
- .../com/fitslot/dto/RescheduleBookingRequest.java  |  22 +
- .../main/java/com/fitslot/model/RescheduleLog.java | 101 +++
- .../com/fitslot/repository/BookingRepository.java  |   4 +-
- .../repository/RescheduleLogRepository.java        |   9 +
- .../java/com/fitslot/service/BookingService.java   | 275 +++++++-
- fitslot-booking/database/init.sql                  |  12 +
- fitslot-booking/frontend/src/App.jsx               | 768 +++++++++++++++++++--
- fitslot-booking/frontend/src/api/bookingsApi.js    |  49 +-
- fitslot-booking/frontend/src/styles.css            | 337 ++++++++-
- submission.md                                      | 133 +++-
- 18 files changed, 2102 insertions(+), 116 deletions(-)
-
-$ git status
-On branch master
-nothing to commit, working tree clean
-
 $ npm run build (trong fitslot-booking/frontend/)
 vite v5.4.21 building for production...
 ✓ 32 modules transformed.
 dist/index.html                   0.41 kB │ gzip:  0.28 kB
 dist/assets/index-DULEldbF.css    3.95 kB │ gzip:  1.44 kB
 dist/assets/index-BQ1o5hCD.js   159.10 kB │ gzip: 50.25 kB
-✓ built in 667ms
+✓ built in 621ms
 
 Nhận xét phạm vi sửa: Không có tệp nào bị sửa ngoài phạm vi. Tệp `sample-agent.diff`, `.env`, `.env.example`, `application.properties` (giữ nguyên `FITSLOT_TODAY=2026-12-22`) đều không bị chỉnh sửa; `.env`, `build/`, `.gradle/`, `node_modules/`, `dist/` đều được `.gitignore` loại trừ khỏi Git.
 ```
