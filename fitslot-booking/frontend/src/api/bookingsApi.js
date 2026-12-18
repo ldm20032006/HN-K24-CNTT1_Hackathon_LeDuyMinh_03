@@ -14,11 +14,16 @@ export async function fetchTrainers() {
   return parseResponse(await fetch("/api/trainers"));
 }
 
-export async function fetchBookings({ status = "" } = {}) {
+export async function fetchBookings({ status = "", category = "" } = {}) {
   const params = new URLSearchParams();
   if (status) params.set("status", status);
+  if (category) params.set("category", category);
   const query = params.toString();
   return parseResponse(await fetch(`/api/bookings${query ? `?${query}` : ""}`));
+}
+
+export async function fetchBookingDetail(id) {
+  return parseResponse(await fetch(`/api/bookings/${id}`));
 }
 
 export async function createBooking(payload) {
@@ -29,4 +34,46 @@ export async function createBooking(payload) {
       body: JSON.stringify(payload),
     })
   );
+}
+
+export async function checkInBooking(id) {
+  return parseResponse(
+    await fetch(`/api/bookings/${id}/check-in`, {
+      method: "POST",
+    })
+  );
+}
+
+export async function rescheduleBooking(id, payload) {
+  return parseResponse(
+    await fetch(`/api/bookings/${id}/reschedule`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+  );
+}
+
+export async function cancelBooking(id, cancelledBy) {
+  return parseResponse(
+    await fetch(`/api/bookings/${id}/cancel`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cancelledBy }),
+    })
+  );
+}
+
+export async function markNoShowBooking(id) {
+  return parseResponse(
+    await fetch(`/api/bookings/${id}/mark-no-show`, {
+      method: "POST",
+    })
+  );
+}
+
+export async function fetchMonthlyReport(month) {
+  const params = new URLSearchParams();
+  if (month) params.set("month", month);
+  return parseResponse(await fetch(`/api/reports/monthly?${params.toString()}`));
 }
