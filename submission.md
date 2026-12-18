@@ -1,9 +1,9 @@
 # PHIẾU NỘP BÀI – HACKATHON 01
 
 - **Mã đề:** 03
-- **Họ và tên:**
-- **Lớp:**
-- **Link repository GitHub:**
+- **Họ và tên: Lê Duy Minh**
+- **Lớp:CNTT1**
+- **Link repository GitHub:https://github.com/ldm20032006/HN-K24-CNTT1_Hackathon_LeDuyMinh_03.git**
 - **Hệ điều hành:** Windows
 - **Phiên bản Java, Node.js:** Java 17 (JDK 17.0.12), Node.js v22.18.0, npm 10.9.3
 
