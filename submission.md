@@ -1,9 +1,9 @@
 # PHIẾU NỘP BÀI – HACKATHON 01
 
 - **Mã đề:** 03
-- **Họ và tên:** (Điền họ và tên của bạn)
-- **Lớp:** (Điền lớp của bạn)
-- **Link repository GitHub:** (Điền link repo GitHub của bạn)
+- **Họ và tên:**
+- **Lớp:**
+- **Link repository GitHub:**
 - **Hệ điều hành:** Windows
 - **Phiên bản Java, Node.js:** Java 17 (JDK 17.0.12), Node.js v22.18.0, npm 10.9.3
 
@@ -145,13 +145,15 @@ Dán kết quả `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `g
 
 ```text
 $ git log --oneline
-(Cập nhật sau commit submission.md)
+77f8e25 docs: add AGENT_CODE_REVIEW.md and update sample-agent.diff line refs in submission.md
+3305708 docs: complete submission.md with real test evidence and sample-agent.diff analysis
 8cde7b1 feat: complete FitSlot React UI with filters, modals, and monthly report
 b6e4bc1 feat: implement 4.1, 4.2, and 4.3 backend APIs with reschedule_logs
 833cfad docs: add PROJECT_RULES, SPECIFICATION, and IMPLEMENTATION_PLAN
 ab6aba9 chore: initial starter-kit baseline
 
 $ git diff --stat ab6aba9 HEAD
+ docs/AGENT_CODE_REVIEW.md                          |  76 ++
  docs/IMPLEMENTATION_PLAN.md                        |  87 +++
  docs/PROJECT_RULES.md                              | 111 +++
  docs/SPECIFICATION.md                              | 124 ++++
@@ -168,6 +170,12 @@ $ git diff --stat ab6aba9 HEAD
  fitslot-booking/frontend/src/App.jsx               | 768 +++++++++++++++++++--
  fitslot-booking/frontend/src/api/bookingsApi.js    |  49 +-
  fitslot-booking/frontend/src/styles.css            | 337 ++++++++-
+ submission.md                                      | 133 +++-
+ 18 files changed, 2102 insertions(+), 116 deletions(-)
+
+$ git status
+On branch master
+nothing to commit, working tree clean
 
 $ npm run build (trong fitslot-booking/frontend/)
 vite v5.4.21 building for production...
