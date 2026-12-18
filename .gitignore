@@ -1,0 +1,11 @@
+.env
+fitslot-booking/.env
+build/
+.gradle/
+fitslot-booking/backend/build/
+fitslot-booking/backend/.gradle/
+fitslot-booking/frontend/node_modules/
+fitslot-booking/frontend/dist/
+*.log
+.idea/
+*.iml
